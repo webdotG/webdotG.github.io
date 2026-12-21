@@ -113,3 +113,22 @@
     font-size: 14px;
   }
 }
+.employment-timer,
+.employment-timer .timer-digits{
+  display:flex;
+  flex-wrap:wrap;
+}
+.employment-timer{
+  color:var(--ink);
+  align-items:baseline;
+  gap:4px 10px;
+}
+.employment-timer .timer-digits[hidden]{
+  display:none;
+}
+.employment-timer .timer-unit{
+  color:inherit;
+}
+.employment-timer .timer-seconds.blink{
+  animation:none;
+}

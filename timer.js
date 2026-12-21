@@ -15,6 +15,11 @@
   const timerEl = document.querySelector('.timer-digits');
   if (!timerEl) return;
 
+  const startDate = timerEl.dataset.employmentStart
+    ? new Date(timerEl.dataset.employmentStart)
+    : START_DATE;
+  if (!Number.isFinite(startDate.getTime())) return;
+
   // ---- Вспомогательные функции ----
   function pad(n) {
     return String(n).padStart(2, '0');
@@ -26,18 +31,25 @@
     return many;
   }
 
-  function formatDuration(ms) {
-    if (ms < 0) return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+  function formatDuration(now) {
+    if (now < startDate) return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
 
-    const seconds = Math.floor(ms / 1000);
+    let months = (now.getUTCFullYear() - startDate.getUTCFullYear()) * 12
+      + now.getUTCMonth() - startDate.getUTCMonth();
+    const anniversary = new Date(startDate);
+    anniversary.setUTCMonth(startDate.getUTCMonth() + months);
+    if (anniversary > now) {
+      months--;
+      anniversary.setUTCMonth(startDate.getUTCMonth() + months);
+    }
+
+    const seconds = Math.floor((now - anniversary) / 1000);
     const minutes = Math.floor(seconds / 60);
     const hours = Math.floor(minutes / 60);
-    const days = Math.floor(hours / 24);
-    const months = Math.floor(days / 30.44); // средняя длина месяца
     const years = Math.floor(months / 12);
 
     const remMonths = months % 12;
-    const remDays = Math.floor(days % 30.44);
+    const remDays = Math.floor(hours / 24);
     const remHours = hours % 24;
     const remMinutes = minutes % 60;
     const remSeconds = seconds % 60;
@@ -55,8 +67,8 @@
   // ---- Рендеринг ----
   function render() {
     const now = new Date();
-    const diff = now.getTime() - START_DATE.getTime();
-    const d = formatDuration(diff);
+    timerEl.hidden = now < startDate;
+    const d = formatDuration(now);
 
     // Формируем строку с подсветкой
     const parts = [];
@@ -89,6 +101,7 @@
 
   // ---- Анимация (requestAnimationFrame) ----
   let lastFrame = 0;
+  let frameId;
 
   function tick(timestamp) {
     // Обновляем не чаще чем раз в 200 мс (экономия ресурсов)
@@ -96,13 +109,23 @@
       render();
       lastFrame = timestamp;
     }
-    requestAnimationFrame(tick);
+    frameId = requestAnimationFrame(tick);
   }
 
   // ---- Старт ----
   // Первый рендер сразу
-  render();
+  function updateTimer(){
+    if(!timerEl.dataset.employmentStart || document.documentElement.dataset.motion === 'on'){
+      render();
+      if(frameId === undefined) frameId = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(frameId);
+      frameId = undefined;
+    }
+  }
+
   // Запускаем анимацию
-  requestAnimationFrame(tick);
+  updateTimer();
+  window.addEventListener('portfolio-motion-change', updateTimer);
 
 })();

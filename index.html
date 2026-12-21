@@ -6,29 +6,31 @@
 
 <!-- ============================ SEO ============================ -->
 <title>Кирилл Грант — Full-stack-разработчик · Портфолио и резюме</title>
-<meta name="description" content="Портфолио и резюме Front-Back-разработчика. О себе, образование и избранные проекты. Вёрстка, JavaScript, интерактивные интерфейсы.">
+<meta name="description" content="Кирилл Грант — full-stack-разработчик. React, TypeScript, Node.js и PostgreSQL. Резюме и коммерческие проекты. Открыт к предложениям, работаю удалённо.">
 <meta name="keywords" content="портфолио, резюме, frontend, веб-разработчик, javascript, backend, UI, Кирилл Грант">
 <meta name="author" content="Кирилл Грант">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#06070c">
-<link rel="canonical" href="https://webdotG.github.io/">
+<link rel="canonical" href="https://webdotg.github.io/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Кирилл Грант — Портфолио">
-<meta property="og:title" content="Кирилл Грант — Front-Back-разработчик">
-<meta property="og:description" content="Портфолио и резюме: о себе, образование и избранные проекты.">
-<meta property="og:url" content="https://webdotG.github.io/">
-<meta property="og:image" content="og-image.png">
+<meta property="og:title" content="Кирилл Грант — портфолио и резюме">
+<meta property="og:description" content="Full-stack-разработчик. Коммерческие и личные проекты. Открыт к предложениям.">
+<meta property="og:url" content="https://webdotg.github.io/">
+<meta property="og:image" content="https://webdotg.github.io/og-image.png">
+<meta property="og:image:alt" content="Кирилл Грант, full-stack-разработчик, открыт к предложениям.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Кирилл Грант — Front-Back-разработчик">
-<meta name="twitter:description" content="Портфолио и резюме: о себе, образование и избранные проекты.">
-<meta name="twitter:image" content="og-image.png">
+<meta name="twitter:title" content="Кирилл Грант — портфолио и резюме">
+<meta name="twitter:description" content="Full-stack-разработчик. Коммерческие и личные проекты. Открыт к предложениям.">
+<meta name="twitter:image" content="https://webdotg.github.io/og-image.png">
+<meta name="twitter:image:alt" content="Кирилл Грант, full-stack-разработчик, открыт к предложениям.">
 
 <!-- favicon (inline, без отдельного файла) -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b10'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EКГ%3C/text%3E%3C/svg%3E">
@@ -37,15 +39,21 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Кирилл Грант",
-  "jobTitle": "Front-Back-разработчик",
-  "url": "https://webdotG.github.io/",
-  "email": "mailto:webdotg.inbox@gmail.com",
-  "sameAs": [
-    "https://github.com/webdotG",
-    "https://t.me/KirillGrant"
-  ]
+  "@type": "ProfilePage",
+  "url": "https://webdotg.github.io/",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://webdotg.github.io/#person",
+    "name": "Кирилл Грант",
+    "jobTitle": "Full-stack-разработчик",
+    "url": "https://webdotg.github.io/",
+    "email": "webdotg.inbox@gmail.com",
+    "worksFor": { "@type": "Organization", "name": "Drmsale" },
+    "sameAs": [
+      "https://github.com/webdotG",
+      "https://t.me/KirillGrant"
+    ]
+  }
 }
 </script>
 
@@ -67,35 +75,48 @@
   <canvas id="fx" aria-hidden="true"></canvas>
 
   <!-- Lightbox для изображений -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
-    <img class="lightbox-img" id="lightbox-img" src="" alt="Увеличенное изображение">
-  </div>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <h2 class="visually-hidden" id="lightbox-title">Скриншот проекта</h2>
+    <form method="dialog">
+      <button class="lightbox-close" type="submit" aria-label="Закрыть скриншот" autofocus>✕</button>
+    </form>
+  </dialog>
 
   <div class="page">
+    <a class="skip-link" href="#main-content">К содержанию</a>
 
     <!-- ===================== NAV ===================== -->
-    <nav class="nav">
-      <a class="brand" href="#top" aria-label="В начало">
+    <nav class="nav" aria-label="Разделы портфолио">
+      <a class="brand" href="#top" aria-label="В начало" data-back-to-top hidden>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 19V5"/>
           <path d="M5 12l7-7 7 7"/>
         </svg>
       </a>
-      <div class="nav-links">
+      <button class="bg-toggle nav-menu-toggle no-ripple" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-menu hidden>Меню</button>
+      <div class="nav-links" id="nav-links">
         <a href="#about">О себе</a>
         <a href="#education">Образование</a>
         <a href="#contact">Коммерческие проекты</a>
         <a href="#work">Личные проекты</a>
       </div>
-      <button class="bg-toggle no-ripple" data-bg-cycle type="button" aria-label="Сменить фон">
-        <span data-bg-label>Фон 1</span>
-      </button>
+      <div class="bg-controls">
+        <button class="bg-toggle no-ripple" data-bg-cycle type="button" aria-label="Сменить фон" hidden>
+          <span data-bg-label>Фон 1</span>
+        </button>
+        <button class="bg-toggle bg-playback no-ripple" data-bg-playback type="button" aria-label="Приостановить анимацию фона" hidden>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path data-bg-pause-icon d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+            <path data-bg-play-icon d="M5 2.5v11l8-5.5z" hidden/>
+          </svg>
+        </button>
+      </div>
     </nav>
 
     <!-- ===================== HERO ===================== -->
-    <header class="hero wrap" id="top" data-screen-label="Hero">
-      <h1>Кирилл<br><span class="accent">Грант</span></h1>
+    <main id="main-content" tabindex="-1">
+    <header class="hero wrap" id="top" tabindex="-1" data-screen-label="Hero">
+      <h1 class="hero-name">Кирилл<br>Грант</h1>
       <div class="status"><span class="dot"></span>Открыт к предложениям</div>
       <p class="role"><b>Frontend-Backend, Algotrading<br/></b> JS, TS, Node, Python, Docker, Nginx, Linux Server, <br/>
       any frameworks and libraries</p>
@@ -115,16 +136,16 @@
 
 
     <!-- ===================== ABOUT ===================== -->
-    <section class="section wrap" id="about" data-screen-label="О себе">
+    <section class="section wrap" id="about" tabindex="-1" aria-labelledby="about-title" data-screen-label="О себе">
       <div class="section-head reveal">
         <span class="eyebrow">О себе</span>
-        <h2>Коротко обо мне</h2>
+        <h2 id="about-title">Коротко обо мне</h2>
       </div>
       <div class="about-grid">
         <div class="card about-text reveal">
           <aside class="about-side">
             <div class="card facts reveal d2">
-              <div class="fact"><span class="k">Коммерческий стаж</span><span class="v">8 лет</span></div>
+              <div class="fact"><span class="k">Коммерческий стаж</span><span class="v">с 2018 года (8 лет)</span></div>
               <div class="fact"><span class="k">Дата рождения</span><span class="v">25.06.1989</span></div>
               <div class="fact"><span class="k">Локация</span><span class="v">Санкт-Петербург, РФ</span></div>
               <div class="fact"><span class="k">Формат</span><span class="v">Удалённо</span></div>
@@ -194,10 +215,10 @@
     </section>
 
     <!-- ===================== EDUCATION ===================== -->
-    <section class="section wrap" id="education" data-screen-label="Образование">
+    <section class="section wrap" id="education" tabindex="-1" aria-labelledby="education-title" data-screen-label="Образование">
       <div class="section-head reveal">
         <span class="eyebrow">Образование</span>
-        <h2>Учёба и курсы</h2>
+        <h2 id="education-title">Учёба и курсы</h2>
       </div>
       <div class="timeline">
 
@@ -292,35 +313,39 @@
     </section>
 
     <!-- ===================== CONTACT ===================== -->
-    <section class="contact wrap" id="contact" data-screen-label="Резюме">
+    <section class="contact wrap" id="contact" tabindex="-1" aria-labelledby="contact-title" data-screen-label="Резюме">
       <div class="section-head reveal">
         <span class="eyebrow">Коммерческие проекты</span>
-        <h2>Время и место работы</h2>
+        <h2 id="contact-title">Время и место работы</h2>
       </div>
 
       <div class="job-container">
+        <article class="job_job reveal">
+          <div class="job-head_job">
+            <h3 class="company_job fx-neon_job">Drmsale</h3>
+            <div class="dur_job">
+              <span class="timer-container employment-timer">
+                <span class="timer-digits" data-employment-start="2026-09-15T00:00:00+03:00" aria-hidden="true" hidden></span>
+                <span>С <time datetime="2026-09-15">15 сентября 2026</time> · по настоящее время</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
         <!-- АСНА -->
         <article class="job_job reveal">
           <div class="job-head_job">
-            <h2 class="company_job fx_job fx-fire_job" data-fx="fire">АСНА</h2>
-             <span class="dur_job">
-              
-              <span class="timer-container">
-          
-                <span class="timer-digits"></span>
-                <span class="dur_job">- с Мая 2023 </span>
-              </span>
-               
-              
+            <h3 class="company_job fx_job fx-fire_job" data-fx="fire">АСНА</h3>
+            <span class="dur_job">
+              <time datetime="2026-08">Август 2026</time> (3 года 3 мес)
+              <br><time datetime="2023-05">Май 2023</time>
             </span>
           </div>
           <p class="role_job">Full-stack</p>
           <div class="projects_job">
             <div class="project_job">
-              <h3>Рефакторинг клиентской площадки<br/>Архитектурный переход на классовую модель</h3>
-              <span class="proj-when_job">настоящее время
-                <br/>Март 2025 
-              </span>
+              <h4>Рефакторинг клиентской площадки<br/>Архитектурный переход на классовую модель</h4>
+              <span class="proj-when_job">Март 2025</span>
               <p class="label_job">Обязанности</p>
               <ul class="duties_job">
                 <li>Переосмысление архитектуры: переход от Next.js App Router к предметно-ориентированным классам.</li>
@@ -347,7 +372,7 @@
             </div>
 
             <div class="project_job">
-              <h3>Система управления нагрузкой персонала и документооборотом</h3>
+              <h4>Система управления нагрузкой персонала и документооборотом</h4>
               <span class="proj-when_job">- Февраль 2025
                 <br/>- Сентябрь 2024
               </span>
@@ -365,7 +390,7 @@
             </div>
 
             <div class="project_job">
-              <h3>Веб-приложение для ведения клиентских записей</h3>
+              <h4>Веб-приложение для ведения клиентских записей</h4>
               <span class="proj-when_job">- Август 2024
                 <br/>- Май 2023
               </span>
@@ -387,7 +412,7 @@
         <!-- TradeMan -->
         <article class="job_job reveal">
           <div class="job-head_job">
-            <h2 class="company_job fx_job fx-water_job" data-fx="water">TradeMan</h2>
+            <h3 class="company_job fx_job fx-water_job" data-fx="water">TradeMan</h3>
             <span class="dur_job">- Апрель 2023 (1 год)
                           <br/>- Май 2022
                           </span>
@@ -396,7 +421,7 @@
 
           <div class="projects_job">
             <div class="project_job">
-              <h3>Внутренняя программа для документооборота</h3>
+              <h4>Внутренняя программа для документооборота</h4>
               <p class="label_job">Обязанности</p>
               <ul class="duties_job">
                 <li>Разработка интерфейса на React / TS (модульные стили SCSS).</li>
@@ -415,7 +440,7 @@
         <!-- Digital Ferz -->
         <article class="job_job reveal">
           <div class="job-head_job">
-            <h2 class="company_job fx_job fx-ghost_job" data-fx="ghost">Digital Ferz</h2>
+            <h3 class="company_job fx_job fx-ghost_job" data-fx="ghost">Digital Ferz</h3>
             <span class="dur_job">- Апрель 2022 (9 мес) 
               <br/>- Август 2021 
             </span>
@@ -424,7 +449,7 @@
 
           <div class="projects_job">
             <div class="project_job">
-              <h3>Разработка веб-приложений с интеграцией на WordPress</h3>
+              <h4>Разработка веб-приложений с интеграцией на WordPress</h4>
               <p class="label_job">Обязанности</p>
               <ul class="duties_job">
                 <li>Семантически правильная, адаптивная и кроссбраузерная вёрстка (HTML, CSS / Sass).</li>
@@ -442,7 +467,7 @@
         <!-- Up Work -->
         <article class="job_job reveal">
           <div class="job-head_job">
-            <h2 class="company_job fx_job fx-wind_job" data-fx="wind">Up Work</h2>
+            <h3 class="company_job fx_job fx-wind_job" data-fx="wind">Up Work</h3>
             <span class="dur_job">- Июнь 2021 (2 г 4 мес) 
               <br/>- Март 2019 
             </span>
@@ -451,7 +476,7 @@
 
           <div class="projects_job">
             <div class="project_job">
-              <h3>Вёрстка и анимация интерфейсов</h3>
+              <h4>Вёрстка и анимация интерфейсов</h4>
               <p class="label_job">Обязанности</p>
               <ul class="duties_job">
                 <li>Создание семантической вёрстки, стилизация и анимация интерфейсов.</li>
@@ -466,18 +491,18 @@
     </section>
 
     <!-- ===================== PORTFOLIO ===================== -->
-    <section class="section wrap" id="work" data-screen-label="Портфолио">
+    <section class="section wrap" id="work" tabindex="-1" aria-labelledby="work-title" data-screen-label="Портфолио">
       <div class="section-head reveal">
         <span class="eyebrow">Портфолио</span>
-        <h2>Личные проекты</h2>
+        <h2 id="work-title">Личные проекты</h2>
       </div>
       <div class="work-grid">
 
         <!-- ====== ПРОЕКТ 1: Trade Inn ====== -->
         <div class="card project reveal">
-          <div class="thumb" data-full="./img/trading.png">
-            <img src="./img/trading.png" alt="Trade Inn preview">
-          </div>
+          <a class="thumb" href="./img/trading.png" aria-label="Увеличить скриншот Trade Inn">
+            <img src="./img/trading.png" alt="Интерфейс Trade Inn">
+          </a>
           <div class="body">
             <div class="top">
               <h3>— Бэктестер <br/>— Торговый робот<br/>— GUI</h3>
@@ -507,7 +532,7 @@
               <span class="tag">numpy</span>
               <span class="tag">matplotlib</span>
             </div>
-            <a href="https://github.com/webdotG/trade_inn" target="_blank" rel="noopener" class="project-link">
+            <a href="https://github.com/webdotG/trade_inn" target="_blank" rel="noopener" class="project-link" aria-label="Посмотреть проект Trade Inn на GitHub">
               Посмотреть проект →
             </a>
           </div>
@@ -515,9 +540,9 @@
 
         <!-- ====== ПРОЕКТ 4: Kronos Lab ====== -->
 <div class="card project reveal d3">
-  <div class="thumb" data-full="https://raw.githubusercontent.com/webdotG/kronos_lab/main/docs/preview.png">
-    <img src="./img/kronos-lab.png" alt="Kronos Lab preview" loading="lazy">
-  </div>
+  <a class="thumb" href="./img/kronos-lab.png" aria-label="Увеличить скриншот Kronos Lab">
+    <img src="./img/kronos-lab.png" alt="Интерфейс Kronos Lab" loading="lazy">
+  </a>
   <div class="body">
     <div class="top">
       <h3>Kronos-Lab</h3>
@@ -545,7 +570,7 @@
       <span class="tag">Docker</span>
       <span class="tag">Quantitative Finance</span>
     </div>
-    <a href="https://github.com/webdotG/kronos_lab" target="_blank" rel="noopener" class="project-link">
+    <a href="https://github.com/webdotG/kronos_lab" target="_blank" rel="noopener" class="project-link" aria-label="Посмотреть проект Kronos Lab на GitHub">
       Посмотреть проект →
     </a>
   </div>
@@ -553,9 +578,9 @@
 
 <!-- ====== ПРОЕКТ 2: Kharon Messenger ====== -->
 <div class="card project reveal d1">
-  <div class="thumb" data-full="./img/kharon_messeger.jpg">
-    <img src="./img/kharon_messeger.jpg" alt="Kharon Messenger preview">
-  </div>
+  <a class="thumb" href="./img/kharon_messeger.jpg" aria-label="Увеличить скриншот Kharon Messenger">
+    <img src="./img/kharon_messeger.jpg" alt="Интерфейс Kharon Messenger">
+  </a>
   <div class="body">
     <div class="top">
       <h3>Kharon Messenger</h3>
@@ -589,7 +614,7 @@
       <span class="tag">AlarmManager</span>
       <span class="tag">ForegroundService</span>
     </div>
-    <a href="https://github.com/webdotG/kharon-mess" target="_blank" rel="noopener" class="project-link">
+    <a href="https://github.com/webdotG/kharon-mess" target="_blank" rel="noopener" class="project-link" aria-label="Посмотреть проект Kharon Messenger на GitHub">
       Посмотреть проект →
     </a>
   </div>
@@ -597,9 +622,9 @@
 
         <!-- ====== ПРОЕКТ 3: AIM (All In Me) ====== -->
         <div class="card project reveal d2">
-          <div class="thumb" data-full="https://raw.githubusercontent.com/webdotG/AIM/main/frontend/public/og-image.png">
-            <img src="./img/aim.png" alt="AIM — All In Me preview" loading="lazy">
-          </div>
+          <a class="thumb" href="./img/aim.png" aria-label="Увеличить скриншот AIM — All In Me">
+            <img src="./img/aim.png" alt="Интерфейс AIM — All In Me" loading="lazy">
+          </a>
           <div class="body">
             <div class="top">
               <h3>AIM — All In Me</h3>
@@ -631,7 +656,7 @@
               <span class="tag">Telegram Mini App</span>
               <span class="tag">ООП</span>
             </div>
-            <a href="https://github.com/webdotG/AIM" target="_blank" rel="noopener" class="project-link">
+            <a href="https://github.com/webdotG/AIM" target="_blank" rel="noopener" class="project-link" aria-label="Посмотреть проект AIM — All In Me на GitHub">
               Посмотреть проект →
             </a>
           </div>
@@ -639,6 +664,8 @@
 
       </div>
     </section>
+
+    </main>
 
     <footer class="footer">
       <span>© <span id="year"></span> Кирилл Грант</span>

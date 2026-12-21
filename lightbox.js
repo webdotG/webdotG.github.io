@@ -1,32 +1,39 @@
 (function() {
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = document.getElementById('lightbox-img');
-  var lightboxClose = document.getElementById('lightbox-close');
+  const lightbox = document.getElementById('lightbox');
+  if (!lightbox || typeof lightbox.showModal !== 'function') return;
 
-  if (!lightbox || !lightboxImg) return;
+  const title = document.getElementById('lightbox-title');
+  const img = document.createElement('img');
+  img.className = 'lightbox-img';
+  lightbox.append(img);
+  let opener = null;
 
   // Открытие по клику на .thumb
-  document.querySelectorAll('.project .thumb').forEach(function(thumb) {
-    thumb.addEventListener('click', function(e) {
-      var img = this.querySelector('img');
-      if (!img) return;
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt || 'Изображение проекта';
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
+  document.querySelectorAll('.project a.thumb').forEach(thumb => {
+    thumb.setAttribute('aria-haspopup', 'dialog');
+    thumb.addEventListener('click', e => {
+      if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      const preview = thumb.querySelector('img');
+      if(!preview || lightbox.open) return;
+      e.preventDefault();
+      opener = thumb;
+      title.textContent = thumb.getAttribute('aria-label');
+      img.alt = preview.alt;
+      img.src = thumb.href;
+      lightbox.showModal();
     });
   });
 
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function(e) {
-    if (e.target === this) closeLightbox();
+  lightbox.addEventListener('click', e => {
+    if(e.target !== lightbox) return;
+    const rect = lightbox.getBoundingClientRect();
+    if(e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom){
+      lightbox.close();
+    }
   });
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeLightbox();
+
+  lightbox.addEventListener('close', () => {
+    opener?.focus();
+    opener = null;
   });
 })();

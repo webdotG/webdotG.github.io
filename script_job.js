@@ -1,6 +1,7 @@
 (() => {
   const canvas = document.getElementById('fx');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas?.getContext('2d');
+  if(!ctx) return;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   // настройка плотности количества частиц
   const density = 0.12, speed = 0.35;
@@ -144,12 +145,43 @@
   }
 
   let last=performance.now();
+  let frameId;
+  const root = document.documentElement;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionButton = document.querySelector('[data-job-motion]');
+
   function frame(now){
     let dt=(now-last)/1000; last=now; if(dt>0.05) dt=0.05;
     emit(); step(dt); draw();
-    requestAnimationFrame(frame);
+    frameId = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  function updateMotion(){
+    if(root.dataset.motion === 'on' && !reducedMotion.matches){
+      if(frameId === undefined){
+        last = performance.now();
+        frameId = requestAnimationFrame(frame);
+      }
+    } else {
+      cancelAnimationFrame(frameId);
+      frameId = undefined;
+      P.length = 0;
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+    }
+    if(motionButton){
+      motionButton.hidden = reducedMotion.matches;
+      motionButton.textContent = root.dataset.motion === 'on' ? 'Приостановить эффекты' : 'Включить эффекты';
+    }
+  }
+  if(motionButton){
+    root.dataset.motion = reducedMotion.matches ? 'off' : 'on';
+    motionButton.addEventListener('click', () => {
+      root.dataset.motion = root.dataset.motion === 'on' ? 'off' : 'on';
+      updateMotion();
+    });
+  }
+  window.addEventListener('portfolio-motion-change', updateMotion);
+  reducedMotion.addEventListener('change', updateMotion);
+  updateMotion();
 
   // reveal on scroll (with immediate fallback for above-the-fold)
   const reveals=[...document.querySelectorAll('.reveal_job')];

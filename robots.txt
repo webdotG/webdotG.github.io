@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://webdotg.github.io/sitemap.xml

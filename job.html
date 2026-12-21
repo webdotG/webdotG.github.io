@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Коммерческие проекты</title>
+<title>Коммерческие проекты — Кирилл Грант</title>
+<meta name="description" content="Коммерческие проекты Кирилла Гранта: фронтенд, фулстек-разработка, API и инфраструктура.">
+<link rel="canonical" href="https://webdotg.github.io/job.html">
 <link rel="stylesheet" href="style_job.css">
 </head>
 <body>
-  <canvas id="fx"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
-  <div class="wrap_job">
+  <main class="wrap_job">
+    <nav class="job-nav" aria-label="Портфолио">
+      <a href="./">К портфолио</a>
+      <button type="button" data-job-motion hidden>Приостановить эффекты</button>
+    </nav>
     <header class="page-head_job reveal_job">
       <span class="eyebrow_job">Коммерческие проекты</span>
       <h1>Время и место<br>работы</h1>
@@ -131,7 +137,7 @@
         </div>
       </div>
     </article>
-  </div>
+  </main>
 
   <script src="script_job.js"></script>
 </body>
